@@ -9,5 +9,35 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-044117-3AE8-TernaryDihedralShuffleSquares",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Every even word $W$ over $\\{0,1,2\\}$ is a dihedral shuffle square. In other words, if $W$ has length $2n$, its positions can be partitioned into two length-$n$ subsequences $U$ and $V$, each read in the order inherited from $W$, such that a rotation or reflection of the positions of $V$ gives $U$, or vice versa.",
+          "title": "Dihedral shuffle squares over a ternary alphabet (Grytczuk–Pawlik–Pleszczyński, Conjecture 2)",
+          "value": "Theorem 2 gives cyclically related shuffle halves for every even binary word. This conjecture tests whether allowing reflections in addition to cyclic shifts suffices over three letters."
+        },
+        "zh": {
+          "statement": "字母表 $\\{0,1,2\\}$ 上的每个偶词 $W$ 都是二面体交错平方。具体而言，若 $W$ 的长度为 $2n$，则可将其全部位置分为两组，每组各有 $n$ 个位置，按在 $W$ 中的先后顺序分别读出子序列 $U$ 和 $V$。对 $V$ 的位置作一次循环移位或反射可得到 $U$，反方向亦可。",
+          "title": "三元字母表上的二面体交错平方（Grytczuk、Pawlik 与 Pleszczyński 猜想 2）",
+          "value": "原文定理 2 表明，每个二元偶词均可分成循环移位相关的两个半词。这个猜想问，在循环移位之外再允许反射，能否处理三元字母表。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jarosław Grytczuk",
+          "Bartłomiej Pawlik",
+          "Mariusz Pleszczyński"
+        ],
+        "locator": "§2.3, Conjecture 2 (printed and PDF p. 7). See §2.1 (pp. 3–4) for even words and shuffle γ-squares.",
+        "path": "README.md",
+        "prior_credit": "Grytczuk, Pawlik and Pleszczyński pose Conjecture 2. ElonSG’s TrureTuring formalization refutes it using the even word 00011022.",
+        "revision": "7283ac2503689850507fbdcae74e19de504385b3",
+        "sha256": "3f43ada66447d9b9b7a2b254bea485997a297952f5495ef560f07bb48bf2c3fd"
+      },
+      "state": "preparing",
+      "target_digest": "ac6c037f834ec02ce256a88dd12207c58d10943b774226a21f6c37ad63cdaca8"
+    }
+  }
 }
