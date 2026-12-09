@@ -24,6 +24,30 @@
           "value": "原文定理 2 表明，每个二元偶词均可分成循环移位相关的两个半词。这个猜想问，在循环移位之外再允许反射，能否处理三元字母表。"
         }
       },
+      "review": {
+        "boundary_cases": "For n = 0, the two empty halves are related by the unique induced permutation of Fin 0, witnessed by the rotation constructor at zero. For n = 1 or 2, the constructor actions give the permutations induced on those positions. At each i : Fin n the dihedral residue is below n, so both getD accesses are in bounds.",
+        "correspondence": {
+          "conclusion": "The positions admit an exhaustive split into two equal-length ordered subwords, and a rotation or reflection sends one subword to the other.",
+          "correspondence": "Fin 3 fixes the alphabet. List.count supplies the multiplicities. Complementary Boolean filters of List.finRange create the partition in input order. The DihedralGroup constructors perform the required modular index permutations, and the two pointwise equations implement γ-similarity.",
+          "definitions": "Section 2.1 defines evenness letter by letter, a subword by deletion and γ-similarity by either direction of the positional permutation. Section 2.3 uses the symmetries of the polygon on half-word positions.",
+          "hypotheses": "The input is any finite word over a fixed three-letter alphabet. Each letter has even count, with zero counts allowed.",
+          "reviewer": "site-review-vxHSBWgbWTpcO-4eeenc1rqnTH1WQXXTvjPWENrBD_E",
+          "scope": "This is the full Conjecture 2. Section 2.3 discusses a restricted abelian-square case and a separate whole-word permutation question. Conjectures 1 and 3 quantify over different objects.",
+          "source_statement": "Conjecture 2 in arXiv:2308.13882v2, §2.3, printed and PDF p. 7, says “Every even ternary word is a shuffle γ-square for a dihedral permutation γ.”"
+        },
+        "dependencies": "The fixed target imports four Mathlib modules for parity, finite types, list operations and the dihedral group. The fixed Lean refutation is checked separately by importing the TrureTuring declaration at the recorded revision.",
+        "domains": "Lists over Fin 3 represent finite ternary words. The partition ranges over every assignment of Fin word.length to Bool, and the symmetry acts on Fin n for the common subword length n.",
+        "evidence": {
+          "audit_sha256": "27325efd30c1d511d17444b9bbe56e2a231846b54460d347fd9e0311ae68796d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "673ab6d8c5449a0a870e7c6f2c3d26049faaebc4949c3a6e3c835d94a18a3b6a"
+        },
+        "nonvacuity": "The word 11 satisfies the parity condition and admits two singleton halves. The word 00011022 also satisfies the parity condition with counts 4, 2 and 2, and its cyclic zero distances preclude a dihedral split.",
+        "preparer": "site-publication-7283ac2503689850507fbdcae74e19de504385b3",
+        "reviewer": "site-review-vxHSBWgbWTpcO-4eeenc1rqnTH1WQXXTvjPWENrBD_E",
+        "source_sha256": "3f43ada66447d9b9b7a2b254bea485997a297952f5495ef560f07bb48bf2c3fd",
+        "target_digest": "ac6c037f834ec02ce256a88dd12207c58d10943b774226a21f6c37ad63cdaca8"
+      },
       "source": {
         "authors": [
           "Jarosław Grytczuk",
@@ -36,7 +60,7 @@
         "revision": "7283ac2503689850507fbdcae74e19de504385b3",
         "sha256": "3f43ada66447d9b9b7a2b254bea485997a297952f5495ef560f07bb48bf2c3fd"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ac6c037f834ec02ce256a88dd12207c58d10943b774226a21f6c37ad63cdaca8"
     }
   }

@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Every even word $W$ over $\\{0,1,2\\}$ is a dihedral shuffle square.",
+      "id": "ternary-words",
+      "lean_fragment": "∀ word : List (Fin 3),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each of the three letters, its multiplicity in $W$ is even, and zero occurrences are allowed.",
+      "id": "even-multiplicities",
+      "lean_fragment": "(∀ a : Fin 3, Even (word.count a)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "its positions can be partitioned into two length-$n$ subsequences $U$ and $V$, each read in the order inherited from $W$",
+      "id": "ordered-partition",
+      "lean_fragment": "∃ n : Nat, ∃ side : Fin word.length → Bool,\n    let left := ((List.finRange word.length).filter side).map word.get\n    let right := ((List.finRange word.length).filter (fun i => !side i)).map word.get\n    left.length = n ∧ right.length = n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The dihedral action is on $n$ positions, using the trivial action for an empty half.",
+      "id": "dihedral-permutation",
+      "lean_fragment": "| .r k => (k + (i.val : ZMod n)).val\n  | .sr k => (-(k + (i.val : ZMod n))).val",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a rotation or reflection of the positions of $V$ gives $U$, or vice versa.",
+      "id": "either-direction",
+      "lean_fragment": "(∀ i : Fin n, left.getD i.val 0 = right.getD (dihedralPosition g i) 0) ∨\n      (∀ i : Fin n, right.getD i.val 0 = left.getD (dihedralPosition g i) 0)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7283ac2503689850507fbdcae74e19de504385b3",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target formalizes the full universal conjecture with a partition into two ordered subwords of equal length. The eight-letter word 00011022 has even counts, and any balanced split has halves 0012 and 0102, whose zero positions have different cyclic distances.",
+      "credit": "Jarosław Grytczuk, Bartłomiej Pawlik and Mariusz Pleszczyński pose the conjecture in Variations on shuffle squares, arXiv:2308.13882v2, §2.3, p. 7. The cited Lean refutation is by ElonSG at TrureTuring revision 150fa8326d7ceb83d193426db10090878718f520.",
+      "motivation": "Theorem 2 gives a cyclic shuffle split for every even binary word. Section 2.3 asks whether allowing reflections as well as rotations gives the corresponding property over a three-letter alphabet.",
+      "statement": "Every even word $W$ over $\\{0,1,2\\}$ is a dihedral shuffle square. In other words, if $W$ has length $2n$, its positions can be partitioned into two length-$n$ subsequences $U$ and $V$, each read in the order inherited from $W$, such that a rotation or reflection of the positions of $V$ gives $U$, or vice versa.",
+      "title": "Dihedral shuffle squares over a ternary alphabet (Grytczuk–Pawlik–Pleszczyński, Conjecture 2)"
+    },
+    "zh": {
+      "contribution": "Lean 将完整猜想表述为三元偶词均可分成两个保序的等长子词。反例 00011022 的三种字母均出现偶数次。等计数分拆的两个半词为 0012 和 0102，其中两个零的环上距离不同。",
+      "credit": "Jarosław Grytczuk、Bartłomiej Pawlik 与 Mariusz Pleszczyński 在《Variations on shuffle squares》arXiv:2308.13882v2 第 2.3 节第 7 页提出该猜想。所引 Lean 否证由 ElonSG 在 TrureTuring 中给出，固定提交为 150fa8326d7ceb83d193426db10090878718f520。",
+      "motivation": "原文定理 2 给出每个二元偶词的循环交错分解。第 2.3 节问，同时允许旋转和反射，能否将这一性质推广到三元字母表。",
+      "statement": "字母表 $\\{0,1,2\\}$ 上的每个偶词 $W$ 都是二面体交错平方。具体而言，若 $W$ 的长度为 $2n$，则可将其全部位置分为两组，每组各有 $n$ 个位置，按在 $W$ 中的先后顺序分别读出子序列 $U$ 和 $V$。对 $V$ 的位置作一次循环移位或反射可得到 $U$，反方向亦可。",
+      "title": "三元字母表上的二面体交错平方（Grytczuk、Pawlik 与 Pleszczyński 猜想 2）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-044117-3AE8-TernaryDihedralShuffleSquares",
+  "review_scope": {
+    "boundary_cases": "For n = 0, the two empty halves are related by the unique induced permutation of Fin 0, witnessed by the rotation constructor at zero. For n = 1 or 2, the constructor actions give the permutations induced on those positions. At each i : Fin n the dihedral residue is below n, so both getD accesses are in bounds.",
+    "correspondence": {
+      "conclusion": "The positions admit an exhaustive split into two equal-length ordered subwords, and a rotation or reflection sends one subword to the other.",
+      "correspondence": "Fin 3 fixes the alphabet. List.count supplies the multiplicities. Complementary Boolean filters of List.finRange create the partition in input order. The DihedralGroup constructors perform the required modular index permutations, and the two pointwise equations implement γ-similarity.",
+      "definitions": "Section 2.1 defines evenness letter by letter, a subword by deletion and γ-similarity by either direction of the positional permutation. Section 2.3 uses the symmetries of the polygon on half-word positions.",
+      "hypotheses": "The input is any finite word over a fixed three-letter alphabet. Each letter has even count, with zero counts allowed.",
+      "reviewer": "site-review-vxHSBWgbWTpcO-4eeenc1rqnTH1WQXXTvjPWENrBD_E",
+      "scope": "This is the full Conjecture 2. Section 2.3 discusses a restricted abelian-square case and a separate whole-word permutation question. Conjectures 1 and 3 quantify over different objects.",
+      "source_statement": "Conjecture 2 in arXiv:2308.13882v2, §2.3, printed and PDF p. 7, says “Every even ternary word is a shuffle γ-square for a dihedral permutation γ.”"
+    },
+    "dependencies": "The fixed target imports four Mathlib modules for parity, finite types, list operations and the dihedral group. The fixed Lean refutation is checked separately by importing the TrureTuring declaration at the recorded revision.",
+    "domains": "Lists over Fin 3 represent finite ternary words. The partition ranges over every assignment of Fin word.length to Bool, and the symmetry acts on Fin n for the common subword length n.",
+    "nonvacuity": "The word 11 satisfies the parity condition and admits two singleton halves. The word 00011022 also satisfies the parity condition with counts 4, 2 and 2, and its cyclic zero distances preclude a dihedral split.",
+    "preparer": "site-publication-7283ac2503689850507fbdcae74e19de504385b3",
+    "reviewer": "site-review-vxHSBWgbWTpcO-4eeenc1rqnTH1WQXXTvjPWENrBD_E",
+    "source_sha256": "3f43ada66447d9b9b7a2b254bea485997a297952f5495ef560f07bb48bf2c3fd",
+    "target_digest": "ac6c037f834ec02ce256a88dd12207c58d10943b774226a21f6c37ad63cdaca8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jarosław Grytczuk",
+      "Bartłomiej Pawlik",
+      "Mariusz Pleszczyński"
+    ],
+    "locator": "§2.3, Conjecture 2 (printed and PDF p. 7). See §2.1 (pp. 3–4) for even words and shuffle γ-squares.",
+    "path": "README.md",
+    "prior_credit": "Grytczuk, Pawlik and Pleszczyński pose Conjecture 2. ElonSG’s TrureTuring formalization refutes it using the even word 00011022.",
+    "revision": "7283ac2503689850507fbdcae74e19de504385b3",
+    "sha256": "3f43ada66447d9b9b7a2b254bea485997a297952f5495ef560f07bb48bf2c3fd"
+  },
+  "source_digest": "3f43ada66447d9b9b7a2b254bea485997a297952f5495ef560f07bb48bf2c3fd",
+  "sources": {
+    "README.md": {
+      "sha256": "3f43ada66447d9b9b7a2b254bea485997a297952f5495ef560f07bb48bf2c3fd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Group.Nat.Even\nimport Mathlib.Data.Fintype.Pi\nimport Mathlib.Data.List.Basic\nimport Mathlib.GroupTheory.SpecificGroups.Dihedral\n\n/-- The position read by a rotation or reflection of a half-word. -/\ndef TernaryDihedralShuffle.dihedralPosition {n : Nat}\n    (g : DihedralGroup n) (i : Fin n) : Nat :=\n  match g with\n  | .r k => (k + (i.val : ZMod n)).val\n  | .sr k => (-(k + (i.val : ZMod n))).val\n\n/-- A Boolean assignment partitions all positions into two ordered subwords. -/\ndef TernaryDihedralShuffle.isDihedralShuffleSquare (word : List (Fin 3)) : Prop :=\n  ∃ n : Nat, ∃ side : Fin word.length → Bool,\n    let left := ((List.finRange word.length).filter side).map word.get\n    let right := ((List.finRange word.length).filter (fun i => !side i)).map word.get\n    left.length = n ∧ right.length = n ∧ ∃ g : DihedralGroup n,\n      (∀ i : Fin n, left.getD i.val 0 = right.getD (dihedralPosition g i) 0) ∨\n      (∀ i : Fin n, right.getD i.val 0 = left.getD (dihedralPosition g i) 0)\n\n/-- Conjecture 2 in Grytczuk, Pawlik and Pleszczyński, arXiv:2308.13882v2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ word : List (Fin 3), (∀ a : Fin 3, Even (word.count a)) →\n    TernaryDihedralShuffle.isDihedralShuffleSquare word\n",
+    "state": "preparing",
+    "target_digest": "ac6c037f834ec02ce256a88dd12207c58d10943b774226a21f6c37ad63cdaca8"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The alphabet is fixed and a given word may omit letters. The empty list is included.",
+      "clause": "ternary-words",
+      "conclusion": "Every input that satisfies the premise is asserted to have a dihedral shuffle split.",
+      "definitions": "A value of Fin 3 is exactly one of the three specified letters, and a List is a finite word.",
+      "dependencies": "The word domain uses Lean lists and the finite type Fin 3.",
+      "hypotheses": "Even multiplicity enters as an implication after the universal binder.",
+      "nonvacuity": "The counts of 00011022 show that even words using all three symbols occur in the domain.",
+      "quantifiers": "The universal binder ranges over lists of every finite length over the same three symbols.",
+      "scope_and_credit": "The positive universal claim is the proposition of Grytczuk, Pawlik and Pleszczyński in Conjecture 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is even, so unary and binary words over the fixed alphabet are also allowed.",
+      "clause": "even-multiplicities",
+      "conclusion": "Summing the three even counts gives an even length, consistent with the common length of both halves.",
+      "definitions": "Even (word.count a) asserts that the count of a is twice a natural number.",
+      "dependencies": "The premise uses Mathlib natural-number parity and list counting with equality on Fin 3.",
+      "hypotheses": "The requirement is even multiplicity for each letter, as in §2.1 of the preprint.",
+      "nonvacuity": "The word 00011022 has letter counts four, two and two and meets the premise.",
+      "quantifiers": "The premise quantifies over each a : Fin 3 for the given finite input word.",
+      "scope_and_credit": "The evenness premise follows the authors’ definition in §2.1, pp. 3–4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty split is admitted. Every nonempty split satisfying the equalities has input length 2n.",
+      "clause": "ordered-partition",
+      "conclusion": "The filters form an exhaustive disjoint partition. Conversely any such ordered split is represented by marking its left positions.",
+      "definitions": "List.finRange enumerates all positions in increasing order. Filtering it by either truth value and reading the input preserves that order.",
+      "dependencies": "List.finRange, filter and get supply the position enumeration, selection and letter retrieval.",
+      "hypotheses": "The two length equalities require both subwords to have the same length.",
+      "nonvacuity": "For the input 11 choose the first position for the left side and the second for the right.",
+      "quantifiers": "There exists one half-length n and a Boolean assignment of every position to a side.",
+      "scope_and_credit": "The split is the one in the authors’ shuffle γ-square definition in §2.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the position type is empty. At n > 0 the residues are in range. At n = 1 and n = 2 some constructors induce the same position permutation.",
+      "clause": "dihedral-permutation",
+      "conclusion": "These formulas induce exactly the dihedral permutations of the n positions used in §2.3.",
+      "definitions": "For a residue k the constructors act by i ↦ k + i and i ↦ −k − i modulo n, exhausting rotations and reflections.",
+      "dependencies": "Mathlib supplies the DihedralGroup constructors, ZMod residue operations and the bound on ZMod.val.",
+      "hypotheses": "The common length n determines the modulus and a position i : Fin n has i.val < n.",
+      "nonvacuity": "The rotation with residue zero realizes the identity at every positive length.",
+      "quantifiers": "The symmetry witness is existential and each induced permutation acts on the half-word positions.",
+      "scope_and_credit": "Conjecture 2 acts on a half-word. The paragraph later in §2.3 considers symmetries of the whole input separately.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The pointwise comparison is vacuous for two empty subwords and uses actual letters at all nonempty positions.",
+      "clause": "either-direction",
+      "conclusion": "The disjunction realizes exactly U = γ(V) or V = γ(U) from §2.1.",
+      "definitions": "The comparison reads the index of one half against the corresponding permuted index of the other.",
+      "dependencies": "Lean list access by getD agrees with ordinary indexing at all indices considered by the proposition.",
+      "hypotheses": "Each getD index is in bounds by the length equalities and the residue bound whenever an index exists.",
+      "nonvacuity": "The split 012 and 021 for 001221 is related by a reflection on three positions.",
+      "quantifiers": "The disjunction is over two orientations of similarity, each universally checked on Fin n.",
+      "scope_and_credit": "The γ-similarity is the authors’ relation. The refutation of the universal target is separately credited to ElonSG’s fixed Lean declaration.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "673ab6d8c5449a0a870e7c6f2c3d26049faaebc4949c3a6e3c835d94a18a3b6a",
+  "repository": "lean4human/L4H-20261209-044117-3AE8-TernaryDihedralShuffleSquares",
+  "reviewer_operation": "site-review-vxHSBWgbWTpcO-4eeenc1rqnTH1WQXXTvjPWENrBD_E",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The title page and §§2.1 and 2.3 of the archived arXiv:2308.13882v2 were checked against the frozen manuscript and Lean file. Conjecture 2 is one universal assertion with a letterwise parity premise and an existential split into two ordered halves with dihedral similarity. The five anchored clauses cover the word domain, premise, ordered exhaustive partition, dihedral permutations and both directions of similarity. The source authors and locator match the publication, which attributes the later formal refutation separately.",
+  "source_digest": "3f43ada66447d9b9b7a2b254bea485997a297952f5495ef560f07bb48bf2c3fd",
+  "target_id": "proposition"
+}
