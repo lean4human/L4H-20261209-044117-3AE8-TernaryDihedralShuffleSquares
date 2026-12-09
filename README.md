@@ -1,3 +1,19 @@
+# Dihedral shuffle squares over a ternary alphabet (Grytczuk–Pawlik–Pleszczyński, Conjecture 2)
+
+## Original statement
+
+Every even word $W$ over $\{0,1,2\}$ is a dihedral shuffle square. In other words, if $W$ has length $2n$, its positions can be partitioned into two length-$n$ subsequences $U$ and $V$, each read in the order inherited from $W$, such that a rotation or reflection of the positions of $V$ gives $U$, or vice versa.
+
+## Source or original work
+
+Jarosław Grytczuk, Bartłomiej Pawlik and Mariusz Pleszczyński, Variations on shuffle squares, arXiv:2308.13882v2 (30 June 2024), §§2.1 and 2.3, Conjecture 2.
+
+## Definitions and assumptions
+
+$W$ is finite. For each of the three letters, its multiplicity in $W$ is even, and zero occurrences are allowed. The dihedral action is on $n$ positions, using the trivial action for an empty half.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
